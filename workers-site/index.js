@@ -8,7 +8,7 @@ async function handleEvent(event) {
     try {
         // Customize caching logic here if needed
         return await getAssetFromKV(event)
-    } catch (e) {
+    } catch {
         let pathname = new URL(event.request.url).pathname
         return new Response(`"${pathname}" not found`, {
             status: 404,
