@@ -44,4 +44,4 @@ It is React and Vite, with the scene drawn on a canvas. Sounds are synthesised a
 
 ## Deployment
 
-The site runs on Cloudflare Workers. `wrangler.toml` sets the build command and domain, and `workers-site/index.js` serves the files from `dist`.
+The site runs on Cloudflare Workers. `wrangler.toml` sets the build command and domain, and serves `dist` as static assets.
