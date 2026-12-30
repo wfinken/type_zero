@@ -1,71 +1,47 @@
 # Type Zero
 
-**Type Zero** is a high-octane, cyberpunk-themed typing survival game. Words descend from the network like enemy units—type them exactly to destroy them before they breach the core.
+Words are falling on the city, and you are the giant typewriter. A monster-movie typing game.
 
-## Features
+**Play it at [typezero.williamfinken.com](https://typezero.williamfinken.com).**
 
--   **Wave Survival**: Endless waves of words with increasing speed and difficulty.
--   **Special Units**:
-    -   ❤️ **Health Unit**: Restores health.
-    -   ❄️ **Slow Unit**: Slows down time.
-    -   💨 **Gust Unit**: Blows enemies back up.
-    -   🎯 **Assassin Unit**: Destroys the closest enemy.
-    -   💰 **Midas Unit**: Doubles score temporarily.
-    -   🛡️ **Shield Unit**: Blocks damage.
--   **Boss Waves**: Intense battles against massive boss identifiers.
--   **Streak System**: Build combos for score multipliers.
--   **Ultimate Ability**: Charge up a screen-clearing blast.
--   **Visuals**: Neon-drenched retro-futuristic aesthetic with dynamic animations.
+![Type Zero, a typewriter robot, defends a city by the sea](public/og.jpg)
 
-## Tech Stack
+## How it plays
 
--   **React 19**: Core UI framework.
--   **Vite**: Fast build tool and dev server.
--   **Tailwind CSS**: Utility-first styling for the cyberpunk theme.
--   **Lucide React**: Icongraphy.
+- **Type a word** to destroy it before it lands. Five buildings, five mistakes.
+- **Streaks** raise your score multiplier every five words. A wrong letter ends the streak.
+- **Enter** is the carriage return. Ten words charge it, and it clears the sky.
+- **Backspace** lets go of a word. **Esc** pauses.
+- **Monsters** end each night: Typosaurus, Crabslock and Inkblot. Type the line above their heads.
+- **Bonus words** repair a building, freeze time, blow words back up, snipe the lowest word, double your score or shield the city.
+- **Today's raid** gives everyone the same words in the same order.
 
-## Local Development
+There are three speeds and two word lists (Everyday and Tech). Records and settings stay in your browser.
 
-1.  **Clone the repository**:
-    ```bash
-    git clone https://github.com/your-username/type_zero.git
-    cd type_zero
-    ```
+## Working on it
 
-2.  **Install dependencies**:
-    ```bash
-    npm install
-    ```
+```bash
+npm install
+npm run dev
+```
 
-3.  **Start development server**:
-    ```bash
-    npm run dev
-    ```
+| Command | What it does |
+| --- | --- |
+| `npm test` | Tests the game rules |
+| `npm run lint` | Lints the code |
+| `npm run build` | Builds the site into `dist` |
+| `npm run build:itch` | Builds into `dist-itch` with relative paths, for itch.io |
 
-4.  **Build for production**:
-    ```bash
-    npm run build
-    ```
+It is React and Vite, with the scene drawn on a canvas. Sounds are synthesised and fonts are bundled, so the game makes no outside requests.
 
-## Deployment Verification
+| Path | What is there |
+| --- | --- |
+| `src/game/engine.js` | The rules: no drawing, no timers, and fully seeded |
+| `src/game/scene.js` | Sky, city, words and effects |
+| `src/game/actors.js` | The robot and the monsters |
+| `src/data` | Word lists and monster lines |
+| `src/ui` | Menus, score bar and dialogs |
 
-This project is configured for deployment on **Cloudflare Workers**.
+## Deployment
 
-### Configuration
-The project uses the "Workers Sites" pattern (KV-backed static site hosting) rather than Cloudflare Pages.
-
--   **`wrangler.toml`**: Configures the worker, build command, and site bucket.
--   **`workers-site/index.js`**: The worker script that handles asset serving from KV.
-
-### How to Deploy (Connect to Git)
-
-1.  Log in to the **Cloudflare Dashboard**.
-2.  Go to **Workers & Pages**.
-3.  Click **Create Application** -> **Connect to Git**.
-4.  Select this repository (`type_zero`).
-5.  Cloudflare should detect the configuration. Ensure the following settings if prompted:
-    -   **Build command**: `npm run build`
-    -   **Build output directory**: `dist`
-6.  Click **Save and Deploy**.
-
-Cloudflare will automatically build the React app and deploy the worker on every push to the main branch.
+The site runs on Cloudflare Workers. `wrangler.toml` sets the build command and domain, and serves `dist` as static assets.

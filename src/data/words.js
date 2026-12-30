@@ -1,3 +1,4 @@
+// The original Type Zero lists. Used by the "Tech" pack, and for bonus words in every pack.
 // Word lists for spawning enemies
 export const EASY_WORDS = [
     'code', 'hack', 'data', 'byte', 'root', 'user', 'node', 'sync', 'port', 'host',
@@ -363,32 +364,3 @@ export const BOSS_PHRASES = [
     'xml parse error line',
     'zip file is corrupt'
 ]
-
-// Get a random word based on difficulty
-export function getRandomWord(difficulty = 'mixed') {
-    let wordList
-
-    if (difficulty === 'easy') {
-        wordList = EASY_WORDS
-    } else if (difficulty === 'medium') {
-        wordList = MEDIUM_WORDS
-    } else if (difficulty === 'hard') {
-        wordList = HARD_WORDS
-    } else {
-        // Mixed: weighted random selection
-        const rand = Math.random()
-        if (rand < 0.4) {
-            wordList = EASY_WORDS
-        } else if (rand < 0.75) {
-            wordList = MEDIUM_WORDS
-        } else {
-            wordList = HARD_WORDS
-        }
-    }
-
-    return wordList[Math.floor(Math.random() * wordList.length)]
-}
-
-export function getRandomBossPhrase() {
-    return BOSS_PHRASES[Math.floor(Math.random() * BOSS_PHRASES.length)]
-}
